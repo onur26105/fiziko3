@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AkalınSoft - Chemistry Problems</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #0f0f23 100%);
+            min-height: 100vh;
+            color: #e8e8e8;
+            line-height: 1.7;
+            overflow-x: hidden;
+        }
+
+        /* ==================== INTRO SCREEN ==================== */
+        .intro-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a0a2e 50%, #0a1628 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 10000;
+            overflow: hidden;
+        }
+
+        .intro-screen::before {
+            content: '';
+            position: absolute;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 50%);
+            animation: rotate 20s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: float 15s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(100vh) scale(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) scale(1);
+                opacity: 0;
+            }
+        }
+
+        .intro-content {
+            text-align: center;
+            z-index: 10;
+        }
+
+        .logo-container {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .main-logo {
+            font-family: 'Orbitron', monospace;
+            font-size: 5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 30%, #f093fb 60%, #667eea 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 3s ease infinite, logoGlow 2s ease-in-out infinite alternate, logoZoom 0.8s ease-out;
+            letter-spacing: 0.1em;
+            text-shadow: 0 0 50px rgba(102, 126, 234, 0.5);
+        }
+
+        @keyframes logoZoom {
+            0% {
+                transform: scale(0.5);
+                opacity: 0;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes logoGlow {
+            from {
+                filter: drop-shadow(0 0 20px rgba(102, 126, 234, 0.5));
+            }
+            to {
+                filter: drop-shadow(0 0 40px rgba(118, 75, 162, 0.8));
+            }
+        }
+
+        .logo-subtitle {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.2rem;
+            color: #a8a8a8;
+            letter-spacing: 0.5em;
+            margin-top: 0.5rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease 0.5s forwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .loading-bar-container {
+            width: 300px;
+            height: 4px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 2px;
+            margin: 2rem 0;
+            overflow: hidden;
+        }
+
+        .loading-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #667eea, #764ba2, #f093fb);
+            border-radius: 2px;
+            animation: loading 2.5s ease-in-out forwards;
+        }
+
+        @keyframes loading {
+            0% { width: 0%; }
+            100% { width: 100%; }
+        }
+
+        .loading-text {
+            font-family: 'Orbitron', monospace;
+            font-size: 0.9rem;
+            color: #667eea;
+            letter-spacing: 0.3em;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease 0.3s forwards, pulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.5; }
+            50% { opacity: 1; }
+        }
+
+        .intro-screen.fade-out {
+            animation: fadeOut 1s ease forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        /* ==================== MAIN SITE ==================== */
+        .main-site {
+            display: none;
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .main-site.show {
+            display: block;
+            opacity: 1;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.9) 0%, rgba(118, 75, 162, 0.9) 100%);
+            padding: 1.5rem 2rem;
+            text-align: center;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.5);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-brand {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .header-author {
+            font-size: 1rem;
+            color: rgba(255,255,255,0.9);
+            margin-top: 0.3rem;
+            font-weight: 300;
+            letter-spacing: 0.2em;
+        }
+
+        /* Language Selector */
+        .language-selector {
+            position: absolute;
+            top: 50%;
+            right: 2rem;
+            transform: translateY(-50%);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .lang-btn {
+            padding: 0.5rem 1rem;
+            font-family: 'Poppins', sans-serif;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #fff;
+            background: rgba(255,255,255,0.1);
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn:hover, .lang-btn.active {
+            background: rgba(255,255,255,0.25);
+            border-color: #fff;
+            transform: scale(1.05);
+        }
+
+        .lang-btn.active {
+            background: #fff;
+            color: #764ba2;
+        }
+
+        /* Navigation */
+        nav {
+            background: rgba(0,0,0,0.4);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+            position: sticky;
+            top: 110px;
+            z-index: 99;
+            backdrop-filter: blur(10px);
+        }
+
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        nav a:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+
+        /* Main Content */
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .part {
+            margin-bottom: 3rem;
+        }
+
+        .part-title {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            padding: 1rem 2rem;
+            border-radius: 15px;
+            margin-bottom: 1.5rem;
+            font-size: 1.4rem;
+            text-align: center;
+            box-shadow: 0 5px 25px rgba(240, 147, 251, 0.4);
+            font-weight: 600;
+        }
+
+        .question {
+            background: rgba(255,255,255,0.05);
+            border-radius: 15px;
+            padding: 1.5rem 2rem;
+            margin-bottom: 1.5rem;
+            border-left: 4px solid #667eea;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(5px);
+        }
+
+        .question:hover {
+            transform: translateX(5px);
+            background: rgba(255,255,255,0.08);
+            box-shadow: 0 5px 30px rgba(102, 126, 234, 0.25);
+        }
+
+        .question-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-number {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            color: #a8d8ea;
+            font-weight: 600;
+        }
+
+        .question-content {
+            padding-left: 4rem;
+            color: #d0d0d0;
+        }
+
+        .question-content p {
+            margin-bottom: 1rem;
+        }
+
+        .question-content ul {
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .question-content li {
+            margin-bottom: 0.3rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            background: rgba(0,0,0,0.3);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        th, td {
+            padding: 0.75rem 1rem;
+            text-align: center;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+
+        th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            font-weight: 600;
+        }
+
+        tr:nth-child(even) {
+            background: rgba(255,255,255,0.03);
+        }
+
+        .answer {
+            background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+            padding: 0.75rem 1.5rem;
+            border-radius: 10px;
+            margin-top: 1rem;
+            display: inline-block;
+            font-weight: 600;
+            color: #000;
+        }
+
+        .equation {
+            background: rgba(102, 126, 234, 0.15);
+            padding: 1rem;
+            border-radius: 10px;
+            margin: 1rem 0;
+            text-align: center;
+            overflow-x: auto;
+            border: 1px solid rgba(102, 126, 234, 0.3);
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            margin-top: 3rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .footer-brand {
+            font-family: 'Orbitron', monospace;
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-author {
+            color: #a8a8a8;
+            font-size: 0.95rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-copyright {
+            color: #666;
+            font-size: 0.85rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            z-index: 1000;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #11998e, #38ef7d, #667eea);
+            width: 0%;
+            transition: width 0.1s ease;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 5px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .main-logo {
+                font-size: 2.5rem;
+            }
+            
+            .logo-subtitle {
+                font-size: 0.8rem;
+                letter-spacing: 0.3em;
+            }
+            
+            .header-brand {
+                font-size: 1.8rem;
+            }
+            
+            .language-selector {
+                position: static;
+                transform: none;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+            
+            header {
+                padding: 1rem;
+            }
+            
+            nav {
+                position: relative;
+                top: 0;
+            }
+            
+            .question-content {
+                padding-left: 0;
+                margin-top: 1rem;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ==================== INTRO SCREEN ==================== -->
+    <div class="intro-screen" id="introScreen">
+        <div class="particles" id="particles"></div>
+        <div class="intro-content">
+            <div class="logo-container">
+                <div class="main-logo">AkalınSoft</div>
+                <div class="logo-subtitle">INNOVATIVE SOLUTIONS</div>
+            </div>
+            <div class="loading-bar-container">
+                <div class="loading-bar"></div>
+            </div>
+            <div class="loading-text">LOADING...</div>
+        </div>
+    </div>
+
+    <!-- ==================== MAIN SITE ==================== -->
+    <div class="main-site" id="mainSite">
+        <div class="progress-container">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <header>
+            <div class="header-brand">Akalın AI</div>
+            <div class="header-author">Onur Akalın</div>
+            <div class="language-selector">
+                <button class="lang-btn active" id="langEN" onclick="setLanguage('en')">EN</button>
+                <button class="lang-btn" id="langTR" onclick="setLanguage('tr')">TR</button>
+            </div>
+        </header>
+
+        <nav>
+            <a href="#part1" data-en="Part I: Conductivity" data-tr="Bölüm I: İletkenlik">Part I: Conductivity</a>
+            <a href="#part2" data-en="Part II: Colligative Properties" data-tr="Bölüm II: Koligatif Özellikler">Part II: Colligative Properties</a>
+            <a href="#part3" data-en="Part III: Activity" data-tr="Bölüm III: Aktivite">Part III: Activity</a>
+            <a href="#part4" data-en="Part IV: Electrochemistry" data-tr="Bölüm IV: Elektrokimya">Part IV: Electrochemistry</a>
+        </nav>
+
+        <main>
+            <!-- Part I -->
+            <section class="part" id="part1">
+                <h2 class="part-title" data-en="📊 Part I: Conductivity and Molar Conductance" data-tr="📊 Bölüm I: İletkenlik ve Molar İletkenlik">📊 Part I: Conductivity and Molar Conductance</h2>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q1</span>
+                        <span class="question-title" data-en="Molar Conductivity of NaOH" data-tr="NaOH'ın Molar İletkenliği">Molar Conductivity of NaOH</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="The molar conductivity of a $0.1 \text{ M KCl(aq)}$ solution at $298 \text{ K}$ is $129.5 \text{ S cm}^2 \text{ mol}^{-1}$. The measured resistance in a conductivity cell was $28.4 \text{ }\Omega$." 
+                           data-tr="$298 \text{ K}$'de $0.1 \text{ M KCl(suda)}$ çözeltisinin molar iletkenliği $129.5 \text{ S cm}^2 \text{ mol}^{-1}$'dir. İletkenlik hücresinde ölçülen direnç $28.4 \text{ }\Omega$ olarak bulunmuştur.">
+                            The molar conductivity of a $0.1 \text{ M KCl(aq)}$ solution at $298 \text{ K}$ is $129.5 \text{ S cm}^2 \text{ mol}^{-1}$. The measured resistance in a conductivity cell was $28.4 \text{ }\Omega$.
+                        </p>
+                        <p data-en="When the same cell is combined with a $0.05 \text{ M NaOH(aq)}$ solution, the resistance is $0.165 \text{ }\Omega$."
+                           data-tr="Aynı hücre $0.05 \text{ M NaOH(suda)}$ çözeltisi ile kullanıldığında, direnç $0.165 \text{ }\Omega$ olarak ölçülmüştür.">
+                            When the same cell is combined with a $0.05 \text{ M NaOH(aq)}$ solution, the resistance is $0.165 \text{ }\Omega$.
+                        </p>
+                        <p><strong data-en="Calculate the molar conductivity of the NaOH(aq) solution at that concentration." data-tr="Bu konsantrasyondaki NaOH(suda) çözeltisinin molar iletkenliğini hesaplayınız.">Calculate the molar conductivity of the NaOH(aq) solution at that concentration.</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q2</span>
+                        <span class="question-title" data-en="Limiting Molar Conductivity (Λ°ₘ)" data-tr="Sınır Molar İletkenlik (Λ°ₘ)">Limiting Molar Conductivity (Λ°ₘ)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="Calculate the limiting molar conductivity of $\text{BaCl}_2$ at $25°\text{C}$ using:"
+                           data-tr="$25°\text{C}$'de $\text{BaCl}_2$'nin sınır molar iletkenliğini aşağıdaki değerleri kullanarak hesaplayınız:">
+                            Calculate the limiting molar conductivity of $\text{BaCl}_2$ at $25°\text{C}$ using:
+                        </p>
+                        <ul>
+                            <li>$\lambda^{\circ}_{\text{Ba}^{2+}} = 127.2 \text{ S cm}^2 \text{ mol}^{-1}$</li>
+                            <li>$\lambda^{\circ}_{\text{Cl}^{-}} = 76.3 \text{ S cm}^2 \text{ mol}^{-1}$</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q3</span>
+                        <span class="question-title" data-en="Weak Electrolyte Dissociation and Kₐ" data-tr="Zayıf Elektrolit Ayrışması ve Kₐ">Weak Electrolyte Dissociation and Kₐ</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="The resistance of a $0.01 \text{ N CH}_3\text{COOH}$ solution was measured at $298 \text{ K}$."
+                           data-tr="$298 \text{ K}$'de $0.01 \text{ N CH}_3\text{COOH}$ çözeltisinin direnci ölçülmüştür.">
+                            The resistance of a $0.01 \text{ N CH}_3\text{COOH}$ solution was measured at $298 \text{ K}$.
+                        </p>
+                        <p data-en="The limiting conductivities for $\text{H}^+$ and Acetate ions are $349.6$ and $40.9 \text{ S cm}^2 \text{ mol}^{-1}$, respectively."
+                           data-tr="$\text{H}^+$ ve Asetat iyonlarının sınır iletkenlikleri sırasıyla $349.6$ ve $40.9 \text{ S cm}^2 \text{ mol}^{-1}$'dir.">
+                            The limiting conductivities for $\text{H}^+$ and Acetate ions are $349.6$ and $40.9 \text{ S cm}^2 \text{ mol}^{-1}$, respectively.
+                        </p>
+                        <p data-en="The cell constant is given as $0.063 \text{ cm}^{-1}$."
+                           data-tr="Hücre sabiti $0.063 \text{ cm}^{-1}$ olarak verilmiştir.">
+                            The cell constant is given as $0.063 \text{ cm}^{-1}$.
+                        </p>
+                        <p><strong data-en="Calculate:" data-tr="Hesaplayınız:">Calculate:</strong></p>
+                        <ul>
+                            <li data-en="The molar conductivity ($\Lambda_m$)" data-tr="Molar iletkenlik ($\Lambda_m$)">The molar conductivity ($\Lambda_m$)</li>
+                            <li data-en="The degree of ionization ($\alpha$)" data-tr="İyonlaşma derecesi ($\alpha$)">The degree of ionization ($\alpha$)</li>
+                            <li data-en="The dissociation constant ($K_a$)" data-tr="Ayrışma sabiti ($K_a$)">The dissociation constant ($K_a$)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q4</span>
+                        <span class="question-title" data-en="Cell Constant and Limiting Conductivity of HCl" data-tr="Hücre Sabiti ve HCl'nin Sınır İletkenliği">Cell Constant and Limiting Conductivity of HCl</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="<strong>a)</strong> A $0.02 \text{ M}$ aqueous KCl solution has a molar conductivity of $128.5 \text{ S cm}^2 \text{ mol}^{-1}$ and the cell resistance was found to be $485 \text{ }\Omega$. Calculate the cell constant."
+                           data-tr="<strong>a)</strong> $0.02 \text{ M}$ sulu KCl çözeltisinin molar iletkenliği $128.5 \text{ S cm}^2 \text{ mol}^{-1}$ ve hücre direnci $485 \text{ }\Omega$ olarak bulunmuştur. Hücre sabitini hesaplayınız.">
+                            <strong>a)</strong> A $0.02 \text{ M}$ aqueous KCl solution has a molar conductivity of $128.5 \text{ S cm}^2 \text{ mol}^{-1}$ and the cell resistance was found to be $485 \text{ }\Omega$. Calculate the cell constant.
+                        </p>
+                        <p data-en="<strong>b)</strong> Using the same cell, the resistance of a series of aqueous HCl solutions was measured at $298 \text{ K}$. Check if the molar conductivities follow Kohlrausch's law and find the final value of the limiting molar conductivity ($\Lambda^{\circ}_m$)."
+                           data-tr="<strong>b)</strong> Aynı hücre kullanılarak, $298 \text{ K}$'de bir dizi sulu HCl çözeltisinin direnci ölçülmüştür. Molar iletkenliklerin Kohlrausch yasasına uyup uymadığını kontrol ediniz ve sınır molar iletkenlik ($\Lambda^{\circ}_m$) değerini bulunuz.">
+                            <strong>b)</strong> Using the same cell, the resistance of a series of aqueous HCl solutions was measured at $298 \text{ K}$. Check if the molar conductivities follow Kohlrausch's law and find the final value of the limiting molar conductivity ($\Lambda^{\circ}_m$).
+                        </p>
+                        <table>
+                            <tr>
+                                <th>C (×10³ mol/L)</th>
+                                <th>5</th>
+                                <th>10</th>
+                                <th>15</th>
+                                <th>20</th>
+                                <th>25</th>
+                                <th>30</th>
+                            </tr>
+                            <tr>
+                                <td>R (Ω)</td>
+                                <td>221.6</td>
+                                <td>166.3</td>
+                                <td>243.1</td>
+                                <td>136.1</td>
+                                <td>88.04</td>
+                                <td>72.10</td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q5</span>
+                        <span class="question-title" data-en="Limiting Molar Conductivity of NH₄OH (Kohlrausch Application)" data-tr="NH₄OH'ın Sınır Molar İletkenliği (Kohlrausch Uygulaması)">Limiting Molar Conductivity of NH₄OH (Kohlrausch Application)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="Calculate the limiting molar conductivity of $\text{NH}_4\text{OH}$ using the limiting molar conductivities:"
+                           data-tr="Aşağıdaki sınır molar iletkenlik değerlerini kullanarak $\text{NH}_4\text{OH}$'ın sınır molar iletkenliğini hesaplayınız:">
+                            Calculate the limiting molar conductivity of $\text{NH}_4\text{OH}$ using the limiting molar conductivities:
+                        </p>
+                        <ul>
+                            <li>$\text{NH}_4\text{Cl}$: $149.7 \text{ S cm}^2 \text{ mol}^{-1}$</li>
+                            <li>$\text{Ba(OH)}_2$: $523.2 \text{ S cm}^2 \text{ mol}^{-1}$</li>
+                            <li>$\text{BaCl}_2$: $279.8 \text{ S cm}^2 \text{ mol}^{-1}$</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q6</span>
+                        <span class="question-title" data-en="Solubility from Conductivity" data-tr="İletkenlikten Çözünürlük">Solubility from Conductivity</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="The specific conductance of a saturated aqueous solution of $\text{BaSO}_4$ at $25°\text{C}$ is $3.8 \times 10^{-5} \text{ S cm}^{-1}$, while that of the pure water used is $1.5 \times 10^{-6} \text{ S cm}^{-1}$."
+                           data-tr="$25°\text{C}$'de doymuş $\text{BaSO}_4$ sulu çözeltisinin özgül iletkenliği $3.8 \times 10^{-5} \text{ S cm}^{-1}$, kullanılan saf suyun özgül iletkenliği ise $1.5 \times 10^{-6} \text{ S cm}^{-1}$'dir.">
+                            The specific conductance of a saturated aqueous solution of $\text{BaSO}_4$ at $25°\text{C}$ is $3.8 \times 10^{-5} \text{ S cm}^{-1}$, while that of the pure water used is $1.5 \times 10^{-6} \text{ S cm}^{-1}$.
+                        </p>
+                        <p data-en="The limiting molar conductivities are:" data-tr="Sınır molar iletkenlikler:">The limiting molar conductivities are:</p>
+                        <ul>
+                            <li>$\lambda^{\circ}_{\text{Ba}^{2+}} = 127.2 \text{ S cm}^2 \text{ mol}^{-1}$</li>
+                            <li>$\lambda^{\circ}_{\text{SO}_4^{2-}} = 160.0 \text{ S cm}^2 \text{ mol}^{-1}$</li>
+                        </ul>
+                        <p><strong data-en="Calculate the solubility product ($K_{sp}$) of $\text{BaSO}_4$ in water at $25°\text{C}$." data-tr="$25°\text{C}$'de suda $\text{BaSO}_4$'ün çözünürlük çarpımını ($K_{sp}$) hesaplayınız.">Calculate the solubility product ($K_{sp}$) of $\text{BaSO}_4$ in water at $25°\text{C}$.</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q7</span>
+                        <span class="question-title" data-en="Diffusion Coefficient (Nernst-Einstein Relation)" data-tr="Difüzyon Katsayısı (Nernst-Einstein Bağıntısı)">Diffusion Coefficient (Nernst-Einstein Relation)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="Using:" data-tr="Aşağıdaki değerleri kullanarak:">Using:</p>
+                        <ul>
+                            <li>$\lambda^{\circ}_{\text{Ca}^{2+}} = 1.19 \times 10^{-2} \text{ S m}^2 \text{ mol}^{-1}$</li>
+                            <li>$\lambda^{\circ}_{\text{Cl}^{-}} = 7.634 \times 10^{-3} \text{ S m}^2 \text{ mol}^{-1}$</li>
+                        </ul>
+                        <p><strong data-en="Calculate the diffusion coefficient of each ion at $25°\text{C}$." data-tr="$25°\text{C}$'de her iyonun difüzyon katsayısını hesaplayınız.">Calculate the diffusion coefficient of each ion at $25°\text{C}$.</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q8</span>
+                        <span class="question-title" data-en="Conductance Cell Geometry and Molar Conductivity (SI Units)" data-tr="İletkenlik Hücresi Geometrisi ve Molar İletkenlik (SI Birimleri)">Conductance Cell Geometry and Molar Conductivity (SI Units)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="The length of the electrodes and the cross-section for a conductance cell are $1 \text{ m}$ and $3.253 \times 10^{-3} \text{ m}^2$, respectively."
+                           data-tr="Bir iletkenlik hücresinin elektrot uzunluğu $1 \text{ m}$ ve kesit alanı $3.253 \times 10^{-3} \text{ m}^2$'dir.">
+                            The length of the electrodes and the cross-section for a conductance cell are $1 \text{ m}$ and $3.253 \times 10^{-3} \text{ m}^2$, respectively.
+                        </p>
+                        <p data-en="The cell contains $8.42 \times 10^{-3} \text{ M CaCl}_2$, and the given conductance for this solution is $4.034 \times 10^{-5} \text{ S}$."
+                           data-tr="Hücre $8.42 \times 10^{-3} \text{ M CaCl}_2$ içermekte olup bu çözeltinin iletkenliği $4.034 \times 10^{-5} \text{ S}$'dir.">
+                            The cell contains $8.42 \times 10^{-3} \text{ M CaCl}_2$, and the given conductance for this solution is $4.034 \times 10^{-5} \text{ S}$.
+                        </p>
+                        <p><strong data-en="Calculate $\Lambda_m$." data-tr="$\Lambda_m$ değerini hesaplayınız.">Calculate $\Lambda_m$.</strong></p>
+                        <div class="answer" data-en="Answer: $1.473 \times 10^{-2} \text{ S m}^2 \text{ mol}^{-1}$" data-tr="Cevap: $1.473 \times 10^{-2} \text{ S m}^2 \text{ mol}^{-1}$">Answer: $1.473 \times 10^{-2} \text{ S m}^2 \text{ mol}^{-1}$</div>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q9</span>
+                        <span class="question-title" data-en="Resistivity from Solubility and Molar Conductivity" data-tr="Çözünürlük ve Molar İletkenlikten Özdirenç">Resistivity from Solubility and Molar Conductivity</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="The molar conductivity of a saturated $\text{Ag}_2\text{CrO}_4$ solution is $248 \text{ S cm}^2 \text{ mol}^{-1}$ and the solubility product ($K_{sp}$) for it is $6.256 \times 10^{-12}$."
+                           data-tr="Doymuş $\text{Ag}_2\text{CrO}_4$ çözeltisinin molar iletkenliği $248 \text{ S cm}^2 \text{ mol}^{-1}$ ve çözünürlük çarpımı ($K_{sp}$) $6.256 \times 10^{-12}$'dir.">
+                            The molar conductivity of a saturated $\text{Ag}_2\text{CrO}_4$ solution is $248 \text{ S cm}^2 \text{ mol}^{-1}$ and the solubility product ($K_{sp}$) for it is $6.256 \times 10^{-12}$.
+                        </p>
+                        <p><strong data-en="From this data, calculate the resistivity of the solution." data-tr="Bu verilerden çözeltinin özdirencini hesaplayınız.">From this data, calculate the resistivity of the solution.</strong></p>
+                        <div class="equation">
+                            $$\text{Ag}_2\text{CrO}_4 \rightleftharpoons 2\text{Ag}^{+} + \text{CrO}_4^{2-}$$
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part II -->
+            <section class="part" id="part2">
+                <h2 class="part-title" data-en="❄️ Part II: Colligative Properties and Ionization" data-tr="❄️ Bölüm II: Koligatif Özellikler ve İyonlaşma">❄️ Part II: Colligative Properties and Ionization</h2>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q10</span>
+                        <span class="question-title" data-en="Van't Hoff Factor and Osmotic Pressure" data-tr="Van't Hoff Faktörü ve Ozmotik Basınç">Van't Hoff Factor and Osmotic Pressure</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="A $0.1 \text{ molal}$ aqueous solution of KCl freezes at $-0.320°\text{C}$."
+                           data-tr="$0.1 \text{ molal}$ sulu KCl çözeltisi $-0.320°\text{C}$'de donar.">
+                            A $0.1 \text{ molal}$ aqueous solution of KCl freezes at $-0.320°\text{C}$.
+                        </p>
+                        <p><strong data-en="Calculate $i$ (van't Hoff factor) and the Osmotic Pressure ($\pi$) at $0°\text{C}$." data-tr="$i$ (van't Hoff faktörü) ve $0°\text{C}$'deki Ozmotik Basıncı ($\pi$) hesaplayınız.">Calculate $i$ (van't Hoff factor) and the Osmotic Pressure ($\pi$) at $0°\text{C}$.</strong></p>
+                        <p data-en="Assume the volume of the solution is that of pure $\text{H}_2\text{O}$." data-tr="Çözeltinin hacminin saf $\text{H}_2\text{O}$ hacmine eşit olduğunu varsayınız.">Assume the volume of the solution is that of pure $\text{H}_2\text{O}$.</p>
+                        <p data-en="Given: $K_f = 1.86 \text{ }°\text{C kg mol}^{-1}$" data-tr="Verilen: $K_f = 1.86 \text{ }°\text{C kg mol}^{-1}$">Given: $K_f = 1.86 \text{ }°\text{C kg mol}^{-1}$</p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q11</span>
+                        <span class="question-title" data-en="Freezing Point and Boiling Point" data-tr="Donma Noktası ve Kaynama Noktası">Freezing Point and Boiling Point</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="A $0.1 \text{ molal}$ aqueous solution of $\text{K}_2\text{SO}_4$ freezes at $-0.46°\text{C}$."
+                           data-tr="$0.1 \text{ molal}$ sulu $\text{K}_2\text{SO}_4$ çözeltisi $-0.46°\text{C}$'de donar.">
+                            A $0.1 \text{ molal}$ aqueous solution of $\text{K}_2\text{SO}_4$ freezes at $-0.46°\text{C}$.
+                        </p>
+                        <p><strong data-en="Calculate the boiling point of the solution." data-tr="Çözeltinin kaynama noktasını hesaplayınız.">Calculate the boiling point of the solution.</strong></p>
+                        <p data-en="Given:" data-tr="Verilenler:">Given:</p>
+                        <ul>
+                            <li>$K_b = 0.516 \text{ }°\text{C kg mol}^{-1}$</li>
+                            <li>$K_f = 1.86 \text{ }°\text{C kg mol}^{-1}$</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q12</span>
+                        <span class="question-title" data-en="Degree of Ionization (α)" data-tr="İyonlaşma Derecesi (α)">Degree of Ionization (α)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="A $0.1 \text{ molal}$ aqueous solution of a weak electrolyte ionizing into two ions freezes at $-0.208°\text{C}$."
+                           data-tr="İki iyona ayrışan zayıf bir elektrolitin $0.1 \text{ molal}$ sulu çözeltisi $-0.208°\text{C}$'de donar.">
+                            A $0.1 \text{ molal}$ aqueous solution of a weak electrolyte ionizing into two ions freezes at $-0.208°\text{C}$.
+                        </p>
+                        <p><strong data-en="Calculate the degree of ionization." data-tr="İyonlaşma derecesini hesaplayınız.">Calculate the degree of ionization.</strong></p>
+                        <p data-en="Given: $K_f = 1.86 \text{ }°\text{C kg mol}^{-1}$" data-tr="Verilen: $K_f = 1.86 \text{ }°\text{C kg mol}^{-1}$">Given: $K_f = 1.86 \text{ }°\text{C kg mol}^{-1}$</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part III -->
+            <section class="part" id="part3">
+                <h2 class="part-title" data-en="⚗️ Part III: Activity and Mean Ionic Properties" data-tr="⚗️ Bölüm III: Aktivite ve Ortalama İyonik Özellikler">⚗️ Part III: Activity and Mean Ionic Properties</h2>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q13</span>
+                        <span class="question-title" data-en="Activity Coefficient (Debye-Hückel)" data-tr="Aktivite Katsayısı (Debye-Hückel)">Activity Coefficient (Debye-Hückel)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="What is the activity coefficient ($\gamma$) for Cu ions in a solution of $\text{Cu}_2\text{SO}_4$ at a concentration of $10^{-4} \text{ M}$?"
+                           data-tr="$10^{-4} \text{ M}$ konsantrasyonundaki $\text{Cu}_2\text{SO}_4$ çözeltisinde Cu iyonlarının aktivite katsayısı ($\gamma$) nedir?">
+                            What is the activity coefficient ($\gamma$) for Cu ions in a solution of $\text{Cu}_2\text{SO}_4$ at a concentration of $10^{-4} \text{ M}$?
+                        </p>
+                        <p><strong data-en="Calculate $\gamma_{\pm}$." data-tr="$\gamma_{\pm}$ değerini hesaplayınız.">Calculate $\gamma_{\pm}$.</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q14</span>
+                        <span class="question-title" data-en="Mean Ionic Activity and Chemical Potential" data-tr="Ortalama İyonik Aktivite ve Kimyasal Potansiyel">Mean Ionic Activity and Chemical Potential</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="The concentration of $\text{H}_2\text{SO}_4$ is $0.2 \text{ molal}$. Its mean activity coefficient is $0.209$ at $25°\text{C}$."
+                           data-tr="$\text{H}_2\text{SO}_4$ konsantrasyonu $0.2 \text{ molal}$'dir. $25°\text{C}$'de ortalama aktivite katsayısı $0.209$'dur.">
+                            The concentration of $\text{H}_2\text{SO}_4$ is $0.2 \text{ molal}$. Its mean activity coefficient is $0.209$ at $25°\text{C}$.
+                        </p>
+                        <p><strong data-en="Calculate:" data-tr="Hesaplayınız:">Calculate:</strong></p>
+                        <ul>
+                            <li data-en="The mean ionic molality" data-tr="Ortalama iyonik molalite">The mean ionic molality</li>
+                            <li data-en="Mean ionic activity" data-tr="Ortalama iyonik aktivite">Mean ionic activity</li>
+                            <li data-en="The difference between the chemical potential and standard chemical potential of the electrolyte ($\Delta \mu$)" data-tr="Elektrolitin kimyasal potansiyeli ile standart kimyasal potansiyeli arasındaki fark ($\Delta \mu$)">The difference between the chemical potential and standard chemical potential of the electrolyte ($\Delta \mu$)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Part IV -->
+            <section class="part" id="part4">
+                <h2 class="part-title" data-en="⚡ Part IV: Electrochemistry and Transport Numbers" data-tr="⚡ Bölüm IV: Elektrokimya ve Taşınım Sayıları">⚡ Part IV: Electrochemistry and Transport Numbers</h2>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q15</span>
+                        <span class="question-title" data-en="Hittorf Method (Transference Numbers - AgNO₃ Solution)" data-tr="Hittorf Metodu (Taşınım Sayıları - AgNO₃ Çözeltisi)">Hittorf Method (Transference Numbers - AgNO₃ Solution)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="An $\text{AgNO}_3$ solution containing $7.03 \times 10^{-3} \text{ gram}$ of $\text{AgNO}_3$ per $40 \text{ gram}$ of $\text{H}_2\text{O}$ is electrolyzed between silver electrodes."
+                           data-tr="$40 \text{ gram}$ $\text{H}_2\text{O}$ başına $7.03 \times 10^{-3} \text{ gram}$ $\text{AgNO}_3$ içeren bir çözelti, gümüş elektrotlar arasında elektroliz edilmektedir.">
+                            An $\text{AgNO}_3$ solution containing $7.03 \times 10^{-3} \text{ gram}$ of $\text{AgNO}_3$ per $40 \text{ gram}$ of $\text{H}_2\text{O}$ is electrolyzed between silver electrodes.
+                        </p>
+                        <p data-en="During this experiment, $0.078 \text{ gram}$ of Ag plate out onto the cathode."
+                           data-tr="Bu deney sırasında katoda $0.078 \text{ gram}$ Ag kaplamaktadır.">
+                            During this experiment, $0.078 \text{ gram}$ of Ag plate out onto the cathode.
+                        </p>
+                        <p data-en="At the end of the experiment, the anodic portion contains $20.14 \text{ gram}$ of $\text{H}_2\text{O}$ and $0.235 \text{ gram}$ of $\text{AgNO}_3$."
+                           data-tr="Deney sonunda anot bölümü $20.14 \text{ gram}$ $\text{H}_2\text{O}$ ve $0.235 \text{ gram}$ $\text{AgNO}_3$ içermektedir.">
+                            At the end of the experiment, the anodic portion contains $20.14 \text{ gram}$ of $\text{H}_2\text{O}$ and $0.235 \text{ gram}$ of $\text{AgNO}_3$.
+                        </p>
+                        <p><strong data-en="What are the transference numbers of $\text{Ag}^+$ and $\text{NO}_3^-$ ions?" data-tr="$\text{Ag}^+$ ve $\text{NO}_3^-$ iyonlarının taşınım sayıları nedir?">What are the transference numbers of $\text{Ag}^+$ and $\text{NO}_3^-$ ions?</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q16</span>
+                        <span class="question-title" data-en="Transference Numbers (LiCl Electrolysis)" data-tr="Taşınım Sayıları (LiCl Elektrolizi)">Transference Numbers (LiCl Electrolysis)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="A solution of LiCl is electrolyzed in a Hittorf cell by a current of $0.73 \text{ A}$ for $2 \text{ hours}$."
+                           data-tr="Bir LiCl çözeltisi, Hittorf hücresinde $0.73 \text{ A}$ akımla $2 \text{ saat}$ elektroliz edilmektedir.">
+                            A solution of LiCl is electrolyzed in a Hittorf cell by a current of $0.73 \text{ A}$ for $2 \text{ hours}$.
+                        </p>
+                        <p data-en="The amount of LiCl is found to decrease by $0.733 \text{ gram}$ in the anode compartment."
+                           data-tr="Anot bölümündeki LiCl miktarının $0.733 \text{ gram}$ azaldığı tespit edilmiştir.">
+                            The amount of LiCl is found to decrease by $0.733 \text{ gram}$ in the anode compartment.
+                        </p>
+                        <p><strong data-en="a) Find the transference numbers." data-tr="a) Taşınım sayılarını bulunuz.">a) Find the transference numbers.</strong></p>
+                        <p><strong data-en="b) Calculate the ionic molar conductivity and ionic mobilities at $25°\text{C}$ if the limiting molar conductivity is $115.5 \text{ S cm}^2 \text{ mol}^{-1}$ for the LiCl solution." data-tr="b) LiCl çözeltisi için sınır molar iletkenlik $115.5 \text{ S cm}^2 \text{ mol}^{-1}$ ise, $25°\text{C}$'de iyonik molar iletkenlik ve iyonik hareketlilikleri hesaplayınız.">b) Calculate the ionic molar conductivity and ionic mobilities at $25°\text{C}$ if the limiting molar conductivity is $115.5 \text{ S cm}^2 \text{ mol}^{-1}$ for the LiCl solution.</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q17</span>
+                        <span class="question-title" data-en="Moving Boundary Method (Transference Number)" data-tr="Hareketli Sınır Metodu (Taşınım Sayısı)">Moving Boundary Method (Transference Number)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="In a transport experiment using the moving boundary method in a $0.02 \text{ molar NaCl}$ solution at $25°\text{C}$, it was found that the boundary between NaCl and $\text{CdCl}_2$ solutions moves $6.0 \text{ cm}$ in $2070 \text{ s}$ with a current of $1.6 \times 10^{-3} \text{ A}$ (tube cross section $0.12 \text{ cm}^2$)."
+                           data-tr="$25°\text{C}$'de $0.02 \text{ molar NaCl}$ çözeltisinde hareketli sınır yöntemi kullanılan bir taşınım deneyinde, NaCl ve $\text{CdCl}_2$ çözeltileri arasındaki sınırın $1.6 \times 10^{-3} \text{ A}$ akımla $2070 \text{ s}$'de $6.0 \text{ cm}$ hareket ettiği bulunmuştur (tüp kesit alanı $0.12 \text{ cm}^2$).">
+                            In a transport experiment using the moving boundary method in a $0.02 \text{ molar NaCl}$ solution at $25°\text{C}$, it was found that the boundary between NaCl and $\text{CdCl}_2$ solutions moves $6.0 \text{ cm}$ in $2070 \text{ s}$ with a current of $1.6 \times 10^{-3} \text{ A}$ (tube cross section $0.12 \text{ cm}^2$).
+                        </p>
+                        <p><strong data-en="Calculate $t_+$." data-tr="$t_+$ değerini hesaplayınız.">Calculate $t_+$.</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q18</span>
+                        <span class="question-title" data-en="Thermodynamics of an Electrochemical Cell (Zn/AgCl Cell)" data-tr="Elektrokimyasal Hücrenin Termodinamiği (Zn/AgCl Hücresi)">Thermodynamics of an Electrochemical Cell (Zn/AgCl Cell)</span>
+                    </div>
+                    <div class="question-content">
+                        <p data-en="The cell potentials for the cell:" data-tr="Aşağıdaki hücre için hücre potansiyelleri:">The cell potentials for the cell:</p>
+                        <div class="equation">
+                            $$\text{Zn(s)} | \text{Zn}^{2+}\text{(aq)} || \text{AgCl(s)} | \text{Ag(s)}$$
+                        </div>
+                        <p data-en="were measured as $1.24 \text{ V}$ at $15°\text{C}$ and $1.26 \text{ V}$ at $25°\text{C}$."
+                           data-tr="$15°\text{C}$'de $1.24 \text{ V}$ ve $25°\text{C}$'de $1.26 \text{ V}$ olarak ölçülmüştür.">
+                            were measured as $1.24 \text{ V}$ at $15°\text{C}$ and $1.26 \text{ V}$ at $25°\text{C}$.
+                        </p>
+                        <p><strong data-en="Calculate $\Delta G$, $\Delta H$, and $\Delta S$ for the cell reaction." data-tr="Hücre reaksiyonu için $\Delta G$, $\Delta H$ ve $\Delta S$ değerlerini hesaplayınız.">Calculate $\Delta G$, $\Delta H$, and $\Delta S$ for the cell reaction.</strong></p>
+                    </div>
+                </div>
+
+                <div class="question">
+                    <div class="question-header">
+                        <span class="question-number">Q19</span>
+                        <span class="question-title" data-en="Cell Potential and Nernst Equation (Pt/H₂/AgCl Cell)" data-tr="Hücre Potansiyeli ve Nernst Denklemi (Pt/H₂/AgCl Hücresi)">Cell Potential and Nernst Equation (Pt/H₂/AgCl Cell)</span>
+                    </div>
+                    <div class="question-content">
+                        <p><strong data-en="Find the potential difference of the cell:" data-tr="Aşağıdaki hücrenin potansiyel farkını bulunuz:">Find the potential difference of the cell:</strong></p>
+                        <div class="equation">
+                            $$\text{Pt(s)} | \text{H}_2\text{(g)} (P=1 \text{ atm}) | \text{HCl(aq}, m=0.1 \text{ mol/kg}) | \text{AgCl(s)} | \text{Ag(s)} | \text{Pt(s)}$$
+                        </div>
+                        <p data-en="at $298.15 \text{ K}$ if the standard potential ($E^{\circ}$) is $0.222 \text{ V}$, and the mean ionic activity coefficient ($\gamma_{\pm}$) is equal to $0.755$."
+                           data-tr="$298.15 \text{ K}$'de, standart potansiyel ($E^{\circ}$) $0.222 \text{ V}$ ve ortalama iyonik aktivite katsayısı ($\gamma_{\pm}$) $0.755$ ise.">
+                            at $298.15 \text{ K}$ if the standard potential ($E^{\circ}$) is $0.222 \text{ V}$, and the mean ionic activity coefficient ($\gamma_{\pm}$) is equal to $0.755$.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer>
+            <div class="footer-brand">Akalın AI</div>
+            <div class="footer-author">Onur Akalın</div>
+            <div class="footer-copyright" data-en="© 2026 Onur Akalın. All Rights Reserved." data-tr="© 2026 Onur Akalın. Tüm Hakları Saklıdır.">© 2026 Onur Akalın. All Rights Reserved.</div>
+        </footer>
+    </div>
+
+    <script>
+        // Create particles
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (Math.random() * 10 + 10) + 's';
+                const colors = ['#667eea', '#764ba2', '#f093fb', '#11998e', '#38ef7d'];
+                particle.style.background = colors[Math.floor(Math.random() * colors.length)];
+                particlesContainer.appendChild(particle);
+            }
+        }
+        createParticles();
+
+        // AUTO ENTER - 3 saniye sonra otomatik giriş
+        setTimeout(function() {
+            const introScreen = document.getElementById('introScreen');
+            const mainSite = document.getElementById('mainSite');
+            
+            introScreen.classList.add('fade-out');
+            
+            setTimeout(() => {
+                introScreen.style.display = 'none';
+                mainSite.classList.add('show');
+                
+                // Render LaTeX
+                renderMathInElement(document.body, {
+                    delimiters: [
+                        {left: '$$', right: '$$', display: true},
+                        {left: '$', right: '$', display: false}
+                    ],
+                    throwOnError: false
+                });
+            }, 1000);
+        }, 3000); // 3 saniye bekle, sonra otomatik giriş yap
+
+        // Language switching
+        let currentLang = 'en';
+
+        function setLanguage(lang) {
+            currentLang = lang;
+            
+            // Update button states
+            document.getElementById('langEN').classList.toggle('active', lang === 'en');
+            document.getElementById('langTR').classList.toggle('active', lang === 'tr');
+            
+            // Update all translatable elements
+            document.querySelectorAll('[data-en]').forEach(el => {
+                const text = el.getAttribute('data-' + lang);
+                if (text) {
+                    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') {
+                        el.placeholder = text;
+                    } else {
+                        el.innerHTML = text;
+                    }
+                }
+            });
+            
+            // Re-render LaTeX after language change
+            renderMathInElement(document.body, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ],
+                throwOnError: false
+            });
+        }
+
+        // Progress bar
+        window.addEventListener('scroll', function() {
+            const winScroll = document.body.scrollTop || document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Smooth scrolling for navigation
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                targetElement.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
